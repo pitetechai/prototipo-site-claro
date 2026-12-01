@@ -16,10 +16,13 @@
   }
 
   async function fetchPublished() {
-    var r = await window.sb.from('artigos')
-      .select('titulo,slug,categoria,resumo,capa_url,minutos_leitura,publicado_em')
-      .eq('status', 'publicado')
-      .order('publicado_em', { ascending: false });
+    var campos = 'titulo,slug,categoria,resumo,capa_url,minutos_leitura,publicado_em';
+    function consulta(sel) {
+      return window.sb.from('artigos').select(sel).eq('status', 'publicado').order('publicado_em', { ascending: false });
+    }
+    // capa_clara_url é uma coluna nova: se o banco ainda não a tem, a lista carrega do mesmo jeito (sem capa clara).
+    var r = await consulta(campos + ',capa_clara_url');
+    if (r.error) r = await consulta(campos);
     if (r.error) throw r.error;
     return r.data || [];
   }
@@ -53,6 +56,7 @@
       if (capa) {
         var img = el('img', 'article-cover');
         img.src = capa; img.alt = ''; img.loading = 'lazy';
+        if (window.lcMarcarCapa) window.lcMarcarCapa(img, a);
         card.appendChild(img);
       }
       var c = el('div', 'article-content');

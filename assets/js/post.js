@@ -30,6 +30,7 @@
         if (capa) {
           var img = document.createElement('img');
           img.className = 'post-cover'; img.src = capa; img.alt = '';
+          if (window.lcMarcarCapa) window.lcMarcarCapa(img, a);
           box.appendChild(img);
         }
         var tag = document.createElement('span');
