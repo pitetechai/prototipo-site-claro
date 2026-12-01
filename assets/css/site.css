@@ -48,7 +48,7 @@
       color-scheme: dark;
     }
     /* O destaque (foto) fica escuro nos dois temas: texto claro sobre a imagem */
-    .hero-carousel { --text-main: #f0f4f8; --text-muted: #cfd8e3; --gold-ink: #e2c27b; color: #f0f4f8; }
+    html[data-theme="dark"] .hero-carousel { --text-main: #f0f4f8; --text-muted: #cfd8e3; --gold-ink: #e2c27b; color: #f0f4f8; }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -428,3 +428,14 @@
     html[data-theme="dark"] .logo-on-light { display: none !important; }
     body, header, .about-section, .lawyer-card, .practice-card, .article-card, .faq-item, .contact-form, .contact-info-card, .mv-card, .value-card, footer { transition: background-color .25s, color .25s, border-color .25s; }
     .whatsapp-btn { box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
+
+    /* Destaque no tema claro: véu marfim sobre a foto, texto azul-marinho */
+    html:not([data-theme="dark"]) .carousel-overlay { background: linear-gradient(90deg, rgba(246,244,239,.96) 0%, rgba(246,244,239,.86) 38%, rgba(246,244,239,.22) 70%, rgba(246,244,239,0) 100%); }
+    html:not([data-theme="dark"]) .carousel-caption p { color: var(--text-body); }
+    html:not([data-theme="dark"]) .carousel-btn { background: rgba(255,255,255,.88); color: var(--gold-ink); }
+    html:not([data-theme="dark"]) .carousel-btn:hover { background: var(--gold-primary); color: var(--on-gold); }
+    html:not([data-theme="dark"]) .dot { background: rgba(31,45,74,.22); }
+    html:not([data-theme="dark"]) .dot.active { background: var(--gold-dark); }
+    @media (max-width: 850px) {
+      html:not([data-theme="dark"]) .carousel-overlay { background: linear-gradient(180deg, rgba(246,244,239,.62) 0%, rgba(246,244,239,.93) 55%, rgba(246,244,239,.97) 100%); }
+    }
